@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>How ZaveStudios delivers a change</title>
+<!--
+  Diagram source for profile/delivery{,-dark}.png.
+  Use caru-ini/stack-diagram at 26a1b747afa04571d7a58e15d769a09b90cf92b3.
+  From this directory set SKILL to its skills/stack-diagram directory and
+  OUT to an empty temporary directory, then run with Python and Playwright:
+
+  python3 "$SKILL/scripts/fetch_icons.py" "$OUT/icons" actions:github-actions git flux:cncf/flux argo:cncf/argo platform:k8s/k8s tenant:k8s/deployment
+  python3 "$SKILL/scripts/build.py" delivery.html "$OUT/icons" "$OUT/delivery.html" --fonts "$SKILL/assets/fonts"
+  python3 "$SKILL/scripts/render_png.py" "$OUT/delivery.html" delivery.png --scale 2
+
+  Icons from gilbarbara/logos, SVGL, CNCF Artwork and Kubernetes Community Icons.
+  Typefaces from the skill are Geist and JetBrains Mono (SIL OFL 1.1).
+  Model: github.com/zavestudios/platform-docs/blob/main/_platform/GITOPS_MODEL.md
+-->
+<style>
+@font-face{font-family:Geist;src:url(data:font/woff2;base64,%%FONT_DISPLAY%%)}
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,%%FONT_JBM%%)}
+:root {
+  --paper:#f8fbff; --grid:#e9eff7; --ink:#0c2d4c; --sub:#455c72;
+  --line:#b6cbe1; --blue:#075cae; --wash:#eaf4ffe8; --edge:#5484b6;
+  --warm:#9b4b0b; --sand:#fff7ebe8; --rule:#e6bd91;
+}
+[data-theme=dark] {
+  --paper:#0d141f; --grid:#182332; --ink:#f0f6fc; --sub:#b1c6da;
+  --line:#485c72; --blue:#8bc9ff; --wash:#132941ed; --edge:#386899;
+  --warm:#ffc185; --sand:#31251ded; --rule:#946036;
+}
+body{margin:0}
+.canvas {
+  width:960px; height:380px; position:relative; color:var(--ink);
+  background:linear-gradient(var(--grid) 1px, transparent 1px),
+             linear-gradient(90deg,var(--grid) 1px, transparent 1px), var(--paper);
+  background-size:20px 20px; font:18px Geist,sans-serif;
+}
+.group {
+  position:absolute; top:20px; bottom:20px; padding:16px 20px;
+  border:1.5px solid var(--edge); border-radius:15px;
+  background:var(--wash); color:var(--blue);
+  font:600 15px Mono,monospace; letter-spacing:1.2px;
+}
+.delivery{left:20px;width:342px;border-color:var(--rule);background:var(--sand);color:var(--warm)}
+.cluster{right:20px;width:442px}
+.node{position:absolute;width:196px;text-align:center;transform:translate(-50%,-34px);font-weight:650}
+.node img {
+  box-sizing:border-box;display:block;width:68px;height:68px;
+  padding:10px;background:white;border:1px solid var(--line);
+  border-radius:15px;object-fit:contain;margin:0 auto 8px;
+}
+.node small{display:block;font:15px Geist,sans-serif;color:var(--sub);margin-top:2px}
+svg{position:absolute;inset:0}
+path{stroke:var(--blue);stroke-width:2.3;fill:none;marker-end:url(#arrow)}
+.proposal{stroke:var(--warm);stroke-dasharray:6 4;marker-end:url(#request)}
+text{font:15px Mono,monospace;text-anchor:middle;fill:var(--blue)}
+</style>
+<div class="canvas">
+  <div class="group delivery">DELIVERY · GITHUB</div>
+  <div class="group cluster">ON-PREMISES · K3S</div>
+  <svg viewBox="0 0 960 380" aria-hidden="true">
+    <defs>
+      <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <polygon points="0,0 6,3 0,6" fill="var(--blue)"/>
+      </marker>
+      <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <polygon points="0,0 6,3 0,6" fill="var(--warm)"/>
+      </marker>
+    </defs>
+    <path class="proposal" d="M151 165 H275"/>
+    <text x="213" y="150" style="fill:var(--warm)">proposes</text>
+    <path d="M541 110 H429 V157 H357"/>
+    <path d="M541 260 H429 V173 H357"/>
+    <text x="498" y="97">reads</text>
+    <text x="498" y="247">reads</text>
+    <path d="M619 110 H785"/>
+    <path d="M619 260 H785"/>
+    <text x="702" y="97">reconciles</text>
+    <text x="702" y="247">reconciles</text>
+  </svg>
+  <div class="node" style="left:112px;top:165px"><img src="%%ICON_actions%%" alt="">GitHub Actions<small>Build and sign</small></div>
+  <div class="node" style="left:317px;top:165px"><img src="%%ICON_git%%" alt="">Git<small>Desired state</small></div>
+  <div class="node" style="left:580px;top:110px"><img src="%%ICON_flux%%" alt="">Flux<small>Platform controller</small></div>
+  <div class="node" style="left:825px;top:110px"><img src="%%ICON_platform%%" alt="">Platform<small>Policies and add-ons</small></div>
+  <div class="node" style="left:580px;top:260px"><img src="%%ICON_argo%%" alt="">Argo CD<small>Tenant controller</small></div>
+  <div class="node" style="left:825px;top:260px"><img src="%%ICON_tenant%%" alt="">Workloads<small>Apps and services</small></div>
+</div>
+</html>
