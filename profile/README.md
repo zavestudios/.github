@@ -17,7 +17,7 @@ Flux manages the platform, including Argo CD itself. Argo CD applies tenant chan
 
 | Engineering question | Start here |
 | --- | --- |
-| How do I rebuild the cluster on my own hardware? | [Terraform and libvirt](https://github.com/zavestudios/kubernetes-platform-infrastructure/blob/main/terraform-libvirt/main.tf) |
+| How do I rebuild the cluster on my own hardware? | [Provisioning k3s with Terraform and libvirt](https://zavestudios.com/architecture/substrate-and-ingress/#how-we-do-substrate) |
 | What can a workload request? | [Contract schema](https://github.com/zavestudios/platform-docs/blob/main/_platform/CONTRACT_SCHEMA.md) · [Repository generator](https://github.com/zavestudios/zave-cli/blob/main/src/zave/generator.py) |
 | Where do image checks and signing happen? | [Shared build workflow](https://github.com/zavestudios/platform-pipelines/blob/main/.github/workflows/container-build.yml) · [Image factory example](https://github.com/zavestudios/image-factory/tree/main/example-tenant-app) |
 | What happens when a worker dies mid-job? | [PostgreSQL job leases and recovery](https://github.com/zavestudios/oracle/blob/main/src/oracle/worker.py) |
